@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+
+    <!-- GLOBAL UI -->
+    <link rel="stylesheet" href="/static/css/ui.css" />
+
+    <!-- PAGE-SPECIFIC -->
+    <link rel="stylesheet" href="/static/css/welcome.css" />
+</head>
+
+<body>
+
+    <!-- NAV BAR -->
+    <div class="top-nav">
+        <a href="/home" class="nav-btn {% if active_page=='home' %}active{% endif %}">HOME</a>
+        <a href="/preference" class="nav-btn {% if active_page=='preference' %}active{% endif %}">Preference</a>
+        <a href="/badges" class="nav-btn {% if active_page=='badges' %}active{% endif %}">Badges</a>
+        <a href="/admin" class="nav-btn {% if active_page=='admin' %}active{% endif %}">Admin</a>
+    </div>
+
+
+    <div class="container">
+
+        <!-- WELCOME + BADGES -->
+        <div class="row two-box">
+            <div class="card welcome-row">
+                <div class="welcome-text">Welcome {{ username }}</div>
+
+                <div class="welcome-actions">
+                    <!-- inline small links if needed -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Achieved badges</h3>
+                <p>{{ badges }}</p>
+            </div>
+        </div>
+
+        <!-- UPCOMING -->
+        <div class="card">
+            <h3>Upcoming catch up in the next 24 hours</h3>
+
+            <p>{{ upcoming_meeting.date }}</p>
+            <p>{{ upcoming_meeting.time }}</p>
+
+            <a href="/cancel/{{ upcoming_meeting.id }}" class="cancel-btn">
+                Click to cancel this meet
+            </a>
+        </div>
+
+        <!-- PAST -->
+        <div class="card">
+            <h3>Past 10 meetings</h3>
+
+            <div class="table">
+                <div class="table-row header">
+                    <div>Date</div>
+                    <div>Details</div>
+                    <div>Interaction</div>
+                </div>
+
+                {% for meet in past_meetings %}
+                <div class="table-row">
+                    <div>{{ loop.index }}. {{ meet.date }}</div>
+                    <div>{{ meet.time }} GMT with {{ meet.with }}</div>
+                    <div class="emoji">{{ meet.interaction }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/welcome.js"></script>
+
+</body>
+</html>

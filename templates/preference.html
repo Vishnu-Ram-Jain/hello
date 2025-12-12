@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preference</title>
+
+    <!-- GLOBAL UI -->
+    <link rel="stylesheet" href="/static/css/ui.css" />
+
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="/static/css/preference.css" />
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <a href="/home" class="nav-btn {% if active_page=='home' %}active{% endif %}">HOME</a>
+        <a href="/preference" class="nav-btn {% if active_page=='preference' %}active{% endif %}">Preference</a>
+        <a href="/badges" class="nav-btn {% if active_page=='badges' %}active{% endif %}">Badges</a>
+        <a href="/admin" class="nav-btn {% if active_page=='admin' %}active{% endif %}">Admin</a>
+    </div>
+
+    <div class="container">
+
+        <div class="card pref-card">
+            <h3>Set your meeting preference</h3>
+
+            <form action="/save_preference" method="POST" class="pref-form">
+
+                <div class="form-grid">
+
+                    <!-- DAYS -->
+                    <div>
+                        <label>Day :</label>
+                        <div class="days">
+                            {% for d in ["Mon","Tue","Wed","Thu","Fri"] %}
+                                <span class="day-box {% if d in selected_days %}active{% endif %}"
+                                      data-value="{{ d }}">{{ d }}</span>
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" name="days" id="selectedDays">
+                    </div>
+
+                    <!-- TIME RANGE -->
+                    <div>
+                        <label>Time :</label>
+                        <div class="time-select">
+
+                            <!-- Start time -->
+                            <select name="start_time" class="dropdown">
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                            </select>
+
+                            <span class="to-text">to</span>
+
+                            <!-- End time -->
+                            <select name="end_time" class="dropdown">
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <!-- TIMEZONE -->
+                    <div>
+                        <label>Zone :</label>
+                        <select name="timezone" class="dropdown">
+
+                            <option value="Asia/Kolkata">IST (India Standard Time)</option>
+                            <option value="UTC">UTC (Coordinated Universal Time)</option>
+                            <option value="Europe/London">GMT (Greenwich Mean Time)</option>
+                            <option value="America/New_York">EST (Eastern Standard Time)</option>
+                            <option value="America/Chicago">CST (Central Standard Time)</option>
+                            <option value="America/Los_Angeles">PST (Pacific Standard Time)</option>
+                            <option value="Australia/Sydney">AEST (Australian Eastern Time)</option>
+                            <option value="Asia/Dubai">GST (Gulf Standard Time)</option>
+                            <option value="Asia/Singapore">SGT (Singapore Time)</option>
+                            <option value="Europe/Paris">CET (Central European Time)</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">SAVE</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- GLOBAL DARK MODE -->
+    <script src="/static/js/main.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="/static/js/preference.js"></script>
+
+</body>
+</html>

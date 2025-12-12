@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badges</title>
+
+    <!-- GLOBAL UI -->
+    <link rel="stylesheet" href="/static/css/ui.css" />
+
+    <!-- PAGE-SPECIFIC -->
+    <link rel="stylesheet" href="/static/css/badge.css" />
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <a href="/home" class="nav-btn {% if active_page=='home' %}active{% endif %}">HOME</a>
+        <a href="/preference" class="nav-btn {% if active_page=='preference' %}active{% endif %}">Preference</a>
+        <a href="/badges" class="nav-btn {% if active_page=='badges' %}active{% endif %}">Badges</a>
+        <a href="/admin"   class="nav-btn {% if active_page=='admin' %}active{% endif %}">Admin</a>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Achieved Badges</h3>
+
+            <div class="badges-list">
+                {% for badge in badges %}
+                    <div class="badge-item">
+                        <span class="emoji">{{ badge.icon }}</span>
+                        <span>{{ badge.text }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Leaderboard</h3>
+
+            <ol class="leaderboard">
+                {% for u in leaderboard %}
+                    <li>{{ u.name }} ( {{ u.count }} badges )</li>
+                {% endfor %}
+            </ol>
+
+            <p class="position-text">
+                Your position: <strong>{{ user_rank }}</strong> out of {{ total_users }}
+            </p>
+        </div>
+
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/badge.js"></script>
+
+</body>
+</html>

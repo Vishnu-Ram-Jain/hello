@@ -1,0 +1,28 @@
+/* Achieved Badges layout */
+.badges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.badge-item {
+    display: flex;
+    gap: 12px;
+    font-size: 18px;
+}
+
+.badge-item .emoji {
+    font-size: 22px;
+}
+
+/* Leaderboard layout */
+.leaderboard {
+    padding-left: 18px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.position-text {
+    margin-top: 12px;
+    color: var(--secondary-text);
+}

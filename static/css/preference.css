@@ -1,0 +1,144 @@
+/* Make card fill more horizontal space */
+.pref-card {
+    padding: 30px;
+}
+
+/* Two-column grid for large screens */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+}
+
+@media (max-width: 800px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Label styling */
+.pref-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* Day pill buttons */
+.days {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Bigger day-selection boxes */
+.day-box {
+    padding: 12px 22px;               /* increased */
+    font-size: 17px;                  /* larger text */
+    background: var(--card-bg);
+    border-radius: 10px;              /* slightly bigger curve */
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: 0.25s ease;
+}
+
+.day-box:hover {
+    background: rgba(218,0,0,0.85);
+    color: #fff;
+}
+
+.day-box.active {
+    background: #DA0000;
+    color: #fff;
+}
+
+/* Bigger dropdowns */
+.dropdown {
+    padding: 14px 16px;               /* bigger box */
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;              /* consistent with day-box */
+    font-size: 17px;                  /* bigger readable font */
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: 0.25s ease;
+}
+
+.dropdown:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+/* Time row */
+.time-select {
+    display: flex;
+    align-items: center;
+    gap: 16px;                        /* bigger spacing */
+}
+
+.to-text {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Save Button - slightly bigger */
+.save-btn {
+    margin-top: 32px;
+    padding: 14px 40px;
+    background: #DA0000;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;                  /* bigger text */
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(218,0,0,0.85);
+}
+/* Fix: Allow select dropdown to open normally */
+.dropdown {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+
+    /* FIX for dropdown not opening */
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+
+/* Fix for dark mode */
+html.dark .dropdown {
+    background: rgba(40,40,40,0.9);
+    border: 1px solid #444;
+}
+
+.dropdown:focus {
+    outline: 2px solid var(--focus-blue);
+}
+
+/* Custom dropdown arrow */
+.dropdown {
+    background-image: url("data:image/svg+xml,%3Csvg fill='gray' height='24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 18px;
+    padding-right: 40px; /* space for arrow */
+}
+
+/* Fix parent blocking dropdown */
+.time-select, .form-grid, .pref-card {
+    position: relative;
+    z-index: 1;
+}
